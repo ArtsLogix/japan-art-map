@@ -6734,5 +6734,13 @@ document.addEventListener('click', e => {
   }
 });
 </script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search).get('fest');
+  if (!q) return;
+  var c = CASES.find(function (x) { return x.nameJa === q || x.name === q; });
+  if (c) setTimeout(function () { window.focusNamedCase(c.name); }, 400);
+})();
+</script>
 </body>
 </html>

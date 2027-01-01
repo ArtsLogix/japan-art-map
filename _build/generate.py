@@ -85,7 +85,7 @@ UI = {
         "INFO_OPERATOR": "運営・編集",
         "INFO_CONTACT": "掲載内容の修正、画像利用に関するご連絡、その他のお問い合わせは、下記のリンクからご連絡ください。",
         "INFO_NOTE_LABEL": "掲載情報について",
-        "INFO_AI_NOTE": "掲載情報はAIによる調査を活用して作成しています。正確性には配慮していますが、最新情報は必ず各公式サイトでご確認ください。",
+        "INFO_AI_NOTE": "掲載情報はAIによる調査を活用して作成しています。正確性には配慮していますが、最新情報は必ず各公式サイトでご確認ください。</p><p class=\"site-info-copy\">サイトの改善のためにアクセス解析（Googleアナリティクス）を利用し、おすすめ診断の回答も個人を特定しない形で集計しています。",
     },
     "en": {
         "HDR_TITLE": "Travel Japan through art festivals",
@@ -293,6 +293,28 @@ def lang_links(current):
     return "\n".join(out)
 
 
+SHINDAN_LINK = """
+    <a class="shindan-link" href="/japan-art-map/shindan/">
+      <span><b>今年、あなたが行くべき芸術祭は？</b><small>8つの質問で、合う芸術祭をおすすめ</small></span><i aria-hidden="true">→</i>
+    </a>"""
+SHINDAN_CSS = """
+    .shindan-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 14px 14px; padding: 12px 14px; background: #b8442c; color: #fff; text-decoration: none; line-height: 1.5; }
+    .shindan-link:hover { background: #97341f; }
+    .shindan-link:focus-visible { outline: 2px solid #fff; outline-offset: -5px; }
+    .shindan-link b { display: block; font-size: 14px; }
+    .shindan-link small { display: block; font-size: 12px; }
+    .shindan-link i { font-style: normal; font-size: 18px; }
+"""
+FEST_JS = """<script>
+(function () {
+  var q = new URLSearchParams(location.search).get('fest');
+  if (!q) return;
+  var c = CASES.find(function (x) { return x.nameJa === q || x.name === q; });
+  if (c) setTimeout(function () { window.focusNamedCase(c.name); }, 400);
+})();
+</script>
+"""
+
 os.makedirs(OUTDIR, exist_ok=True)
 written = []
 
@@ -307,6 +329,14 @@ for lang in LANGS:
 
     carto = "./carto-config.js" if lang == "ja" else "../carto-config.js"
     out = out.replace("</head>", f'  <script src="{carto}"></script>\n</head>', 1)
+
+    # 日本語版だけ: おすすめ診断への入口（診断は日本語のみ）
+    if lang == "ja":
+        out = out.replace('<aside class="sidebar">', '<aside class="sidebar">' + SHINDAN_LINK, 1)
+        out = out.replace("</head>", "<style>" + SHINDAN_CSS + "</style>\n</head>", 1)
+    # ?fest=芸術祭名 で、その芸術祭を開いた状態にする
+    i = out.rindex("</body>")
+    out = out[:i] + FEST_JS + out[i:]
 
     leftover = sorted(set(re.findall(r"__[A-Z0-9_]+__", out)))
     if leftover:
@@ -337,12 +367,14 @@ for l in LANGS:
     <priority>{'1.0' if l == 'ja' else '0.8'}</priority>
   </url>""")
 
+SHINDAN_URL = f"  <url>\n    <loc>{BASE}shindan/</loc>\n    <lastmod>2027-01-01</lastmod>\n  </url>\n"
 sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {chr(10).join(entries)}
 </urlset>
 """
+sitemap = sitemap.replace("</urlset>", SHINDAN_URL + "</urlset>")
 io.open(os.path.join(OUTDIR, "sitemap.xml"), "w", encoding="utf-8").write(sitemap)
 written.append(os.path.join(OUTDIR, "sitemap.xml"))
 print("wrote dist/sitemap.xml")

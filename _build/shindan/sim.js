@@ -1,0 +1,9 @@
+const fs=require('fs');eval((fs.readFileSync('data.js','utf8')+fs.readFileSync('logic.js','utf8')).replace(/^const /gm,'var '));
+const all=new Set(QS.flatMap(q=>q.o.map(o=>o[0])));F.forEach(f=>Object.keys(f.r).forEach(k=>{if(!all.has(k))console.log('BADKEY',f.id,k)}));
+const C={},T={};let N=60000,lo=0,sum=0;const R=Math.random;
+for(let i=0;i<N;i++){const a={};for(const q of QS){let n=q.max==1?1:1+Math.floor(R()*Math.min(q.max,3));let p=q.o.map(o=>o[0]).sort(()=>R()-.5).slice(0,n);if(p.includes('any'))p=['any'];a[q.k]=p}
+ const r=rank(a);C[r[0].f.id]=(C[r[0].f.id]||0)+1;r.slice(0,3).forEach(x=>T[x.f.id]=(T[x.f.id]||0)+1);if(r[0].ok/r[0].all<.5)lo++;sum+=r[0].ok/r[0].all}
+for(const f of F)console.log(f.id.padEnd(14),((C[f.id]||0)/N*100).toFixed(1)+'%',((T[f.id]||0)/N*100).toFixed(1)+'%');
+console.log('1位の平均一致率',(sum/N).toFixed(2),'半分未満',(lo/N*100).toFixed(1)+'%');
+const P=[['東京・温泉里山新しい作家',{kind:['inst'],who:['new'],place:['sato'],joy:['onsen','food'],char:['roam'],from:['kt'],trip:['mid'],season:['7','10']}],['やきもの好き名古屋近場',{kind:['craft'],who:['hand'],place:['mus'],joy:['talk'],char:['deep'],from:['tk'],trip:['near'],season:['10']}],['建築・東京サクッと',{kind:['arch'],who:['any'],place:['town','old'],joy:['any'],char:['many'],from:['kt'],trip:['near'],season:['4']}],['有名作家・遠くへ',{kind:['sculp','inst'],who:['star'],place:['sato'],joy:['onsen','view'],char:['deep'],from:['kt'],trip:['far'],season:['1','4','7','10']}],['映像・冬・東京',{kind:['photo'],who:['new'],place:['mus'],joy:['any'],char:['deep'],from:['kt'],trip:['near'],season:['1']}],['写真・関西春',{kind:['photo'],who:['star'],place:['old'],joy:['food'],char:['many'],from:['ki'],trip:['near'],season:['4']}],['札幌冬',{kind:['media'],who:['new'],place:['town'],joy:['view'],char:['many'],from:['kt'],trip:['far'],season:['1']}]];
+for(const[n,a]of P)console.log(n,'→',rank(a).slice(0,3).map(x=>`${x.f.n}(${x.ok}/${x.all})`).join(' | '));

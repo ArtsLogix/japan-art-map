@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="__DESC__">
+<meta name="description" content="__DESC__">
+__HEAD__
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+:root{--wall:#dedbd6;--plate:#fbfaf8;--ink:#1d1a18;--sub:#5b544d;--coral:#b8442c;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--wall);font:500 16px/1.8 "Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}button,a{font:inherit;color:inherit}button{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,48px);background:var(--ink);color:#f4f0ea;font-size:14px}
+.top a{text-decoration:none;padding:6px 0}
+.map{aspect-ratio:1;background:#23403f;line-height:1.5}.map svg{width:100%;height:100%;display:block}.map circle{transition:r .5s,opacity .5s}.room{background:radial-gradient(ellipse 70% 60% at 50% 20%,#fff9 0,#fff0 100%),linear-gradient(#dedbd6 calc(100% - 64px),#8d8278 calc(100% - 64px),#a3978b);padding:clamp(20px,4vw,48px) clamp(16px,4vw,48px) 96px}
+.in{max-width:1080px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.frame{border:8px solid var(--ink);box-shadow:0 18px 34px #1e18146b;background:var(--ink);line-height:0}
+.frame canvas{width:100%;display:block}
+.plate{background:var(--plate);padding:clamp(20px,3vw,36px);box-shadow:0 5px 14px #1e181440}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.25;font-weight:900;word-break:auto-phrase;text-wrap:balance}
+h2{font-size:clamp(23px,2.8vw,30px);line-height:1.45;font-weight:900;word-break:auto-phrase;text-wrap:balance}
+.meta{color:var(--sub);font-size:15px;margin-top:12px}.lead{margin-top:16px}
+.go{display:inline-block;margin-top:22px;min-height:52px;padding:11px 28px;background:var(--coral);color:#fff;border:0;font-weight:700;text-decoration:none}.go:hover{background:#97341f}
+.alt{display:inline-block;min-height:48px;padding:9px 20px;background:none;border:2px solid var(--ink);font-weight:700;text-decoration:none}.alt:hover{background:var(--ink);color:#fff}
+.opts{display:grid;gap:10px;margin-top:20px}.opts button{min-height:54px;text-align:left;padding:11px 16px;background:#fff;border:2px solid #cfc9c1;font-weight:700;line-height:1.5}
+.opts button:hover{border-color:var(--ink)}.bar{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--sub);margin-bottom:12px}.bar button{background:none;border:0;padding:10px 0;text-decoration:underline}
+.hint{font-size:15px;color:var(--sub);margin-top:6px}.opts button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}.go:disabled{background:#8d867e;cursor:default}.prog{height:6px;background:#dcd6ce;margin-bottom:8px}.prog i{display:block;height:100%;background:var(--coral);transition:width .3s}.small{font-size:13px;color:var(--sub);line-height:1.7;margin-top:18px}
+@media(min-width:761px){.in .frame{order:2}}@media(max-width:760px){.room:not(.quiz):not(.done) .frame{order:2}}#rh{font-size:clamp(26px,3.5vw,42px);word-break:keep-all;overflow-wrap:anywhere}.done .in{align-items:start}@media(min-width:761px){.done .frame{position:sticky;top:24px}}@media(max-width:760px){.done #art{height:30vh;object-fit:cover}.in{grid-template-columns:minmax(0,1fr);gap:22px}.quiz .map{aspect-ratio:auto;height:25vh}.room{padding-bottom:84px}}
+</style></head><body>
+<div class="top"><a href="https://artslogix.github.io/japan-art-map/">JAPAN ART MAP を見る</a><span>芸術祭おすすめ診断 2027</span></div>
+<main>
+<section class="room" id="room"><div class="in">
+ <div class="frame"><div class="map" id="mapbox"></div><canvas id="art" width="960" height="960" role="img" aria-label="答えをもとに描いた抽象画" hidden></canvas></div>
+ <div class="plate" id="plate">
+  <div id="start">
+   <h1>今年、あなたが行くべき芸術祭は？</h1>
+   <p class="lead">好きなアート、旅の過ごし方、動ける時期など8つの質問に答えると、2027年に訪ねられる全国19の芸術祭・アートスポットから、いちばん合う行き先を理由つきでおすすめします。</p>
+   <button class="go" id="begin">おすすめを見つける</button>
+   <p class="small">所要時間は1分ほど。登録はいりません。</p>
+  </div>
+  <div id="quiz" hidden></div>
+  <div id="label" hidden></div>
+ </div>
+</div></section>
+<style>
+.res{background:var(--plate);padding:clamp(36px,6vw,72px) clamp(16px,4vw,48px)}.res>div{max-width:1080px;margin:auto}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.fest{padding:22px 0;border-top:2px solid var(--ink)}.fest h3{font-size:21px;line-height:1.45;font-weight:900}.fest .d{font-weight:700;color:var(--coral)}.fest p+p{margin-top:6px}
+.fest a,.fl a{display:inline-block;padding:8px 0;margin-right:22px;font-weight:700}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(28px,5vw,64px);margin-top:20px}.tomap{background:#23403f;color:#f4f0ea}.shot{display:block;color:inherit;text-decoration:none}.shot img{width:100%;height:auto;display:block;border:3px solid #f4f0ea;box-shadow:0 14px 30px #0006}.shot b{display:block;margin-top:12px}.shot:hover b{text-decoration:underline}.tomap>div>.shot{margin-top:26px}.tomap .alt{border-color:#f4f0ea}.tomap .alt:hover{background:#f4f0ea;color:var(--ink)}.shots{margin-top:36px;row-gap:28px}.share{background:var(--ink);color:#f4f0ea}.share .cols{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.why{margin:14px 0 0;padding:0;list-style:none}.why li{padding:11px 0;border-top:1px solid #d5cfc7}.why b{display:block;font-size:14px;color:var(--coral)}.big{font-weight:700;color:var(--coral);margin-top:10px;font-size:18px}@media(max-width:760px){.pair{grid-template-columns:minmax(0,1fr)}.cols,.share .cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div id="result" hidden>
+ <section class="res" id="nextbox"><div>
+  <h2 id="festh">ほかにも合う芸術祭</h2><div id="fests" class="pair"></div>
+  <p class="small">会期は2027年1月1日時点の掲載情報です。お出かけ前に公式サイトでご確認ください。作家名には、過去の参加作家や常設作品を含みます。おすすめは、答えと各芸術祭の特徴の重なりから計算しています。</p>
+ </div></section>
+ <section class="res tomap"><div>
+  <h2>全国86の芸術祭を、地図から探す</h2><p class="lead">JAPAN ART MAPでは、時期、旅のテーマ、東京からの距離で芸術祭を絞り込めます。気になる場所の近くで、ほかの芸術祭も見つかります。</p>
+  <a class="shot" id="shot" target="_blank" rel="noopener"><img src="__IMG__img/map-all.jpg" width="1280" height="720" alt="JAPAN ART MAPの画面。左に一覧、中央に詳細、右に全国の芸術祭を示した地図"></a>
+  <div class="btns"><a class="go" id="tomap" style="margin:0" target="_blank" rel="noopener"></a><a class="alt" href="https://artslogix.github.io/japan-art-map/" target="_blank" rel="noopener" data-m="all">86の芸術祭をすべて見る</a></div>
+  <div class="pair shots"><a class="shot" href="https://artslogix.github.io/japan-art-map/" target="_blank" rel="noopener" data-m="detail"><img src="__IMG__img/map-detail.jpg" width="996" height="622" alt="大地の芸術祭を選んだ詳細画面と地図"><b>会期、見どころ、場所がひと目でわかる</b></a>
+  <a class="shot" href="https://artslogix.github.io/japan-art-map/" target="_blank" rel="noopener" data-m="exhibitions"><img src="__IMG__img/map-exhibitions.jpg" width="1211" height="757" alt="展覧会の一覧とおすすめの画面"><b>旅に合わせて、美術館の展覧会も探せる</b></a></div>
+ </div></section>
+ <section class="res" style="background:var(--wall)"><div><h2>条件を変えて、もう一度</h2><p class="lead">時期や距離を変えると、別の芸術祭が出てきます。</p>
+  <div class="btns"><button class="go" style="margin:0" id="again">もう一度診断する</button></div></div></section>
+</div>
+</main>
+<script>
+{
+const PRESET=__PRESET__,JP=__JP__;
+__CODE__
+const $=i=>document.getElementById(i),BASE='https://artslogix.github.io/japan-art-map/',LIVE=location.hostname==='artslogix.github.io';
+const log=(n,p)=>{if(LIVE&&typeof gtag==='function')gtag('event',n,p)};
+let A={},cur=0;
+const P=([x,y])=>[(x-128.3)*22.2,(45.9-y)*28.2];
+const land=(fill,line)=>`<path d="M2 178H150L200 128" fill="none" stroke="${line}" stroke-width="1.5"/>`+JP.map(r=>{const ok=r[0][1]<29,q=r.map(P).map(([x,y])=>ok?[x+105,y-448]:[x,y]);return q.some(p=>p[1]>430||p[0]<-10||p[0]>410)?'':`<path d="M${q.map(p=>p.map(v=>v.toFixed(1)).join()).join('L')}Z" fill="${fill}"/>`}).join('');
+$('mapbox').innerHTML=`<svg viewBox="-20 -12 440 440" role="img" aria-label="候補19か所の地図。答えに合う場所ほど点が大きくなる">${land('#e9dfcb','#7f9a94')}${F.map(f=>{const[x,y]=P([f.at[1],f.at[0]]);return`<circle data-f="${f.id}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6" fill="#d9482f" stroke="#fff" stroke-width="1.5"/>`}).join('')}</svg>`;
+function dots(){const r=rank(A),hi=r[0].v,lo=r[r.length-1].v,blank=!Object.keys(A).length;r.forEach((x,i)=>{const c=$('mapbox').querySelector(`[data-f="${x.f.id}"]`),t=blank?.45:(x.v-lo)/(hi-lo||1);c.style.r=(3+t*t*12).toFixed(1)+'px';c.setAttribute('r',(3+t*t*12).toFixed(1));c.style.opacity=blank?1:(.3+.7*t).toFixed(2);if(i<5)c.parentNode.append(c)})}
+function show(id){for(const x of['start','quiz','label'])$(x).hidden=x!==id;$('room').classList.toggle('quiz',id==='quiz');$('room').classList.toggle('done',id==='label');$('mapbox').hidden=id==='label';$('art').hidden=id!=='label';$('result').hidden=id!=='label'}
+function ask(){const q=QS[cur],sel=new Set(A[q.k]||[]),multi=q.max>1;show('quiz');
+ $('quiz').innerHTML=`<div class="prog"><i style="width:${cur/QS.length*100}%"></i></div><div class="bar"><span>${cur+1} / ${QS.length}　点が大きいほど、合う場所です</span><button id="back">戻る</button></div><h2 tabindex="-1" id="qh" style="outline:0">${q.q}</h2>${q.h?`<p class="hint">${q.h}</p>`:''}<div class="opts${q.o.length>5||q.k==='season'?' two':''}">${q.o.map(o=>`<button data-v="${o[0]}" aria-pressed="${sel.has(o[0])}">${o[1]}</button>`).join('')}</div>${multi?'<button class="go" id="next">次へ</button>':''}`;
+ const bs=[...$('quiz').querySelectorAll('[data-v]')],sync=()=>{if(sel.size)A[q.k]=[...sel];else delete A[q.k];bs.forEach(b=>b.setAttribute('aria-pressed',sel.has(b.dataset.v)));if(multi)$('next').disabled=!sel.size;dots()};
+ const go=()=>{log('shindan_answer',{question:q.k,answer:A[q.k].join(',')});cur++;cur<QS.length?ask():finish()};
+ bs.forEach(b=>b.onclick=()=>{const v=b.dataset.v;if(!multi){sel.clear();sel.add(v);sync();go();return}
+  if(sel.has(v))sel.delete(v);else{if(v==='any')sel.clear();else sel.delete('any');if(sel.size>=q.max)sel.delete([...sel][0]);sel.add(v)}sync()});
+ if(multi)$('next').onclick=go;$('back').onclick=()=>{delete A[q.k];if(cur){cur--;ask()}else{show('start');dots()}};
+ sync();if(cur)$('qh').focus({preventScroll:true});if($('plate').getBoundingClientRect().top<0)scrollTo({top:0})}
+function links(f){return`<a href="${BASE}?fest=${encodeURIComponent(f.mapn||f.n)}" target="_blank" rel="noopener">地図で見る</a><a href="${f.u}" target="_blank" rel="noopener">公式サイト</a>`}
+function finish(){const r=rank(A);log('shindan_complete',{result:r[0].f.id,second:r[1].f.id,third:r[2].f.id});render(r,true);if(LIVE)try{history.replaceState(null,'',BASE+'shindan/'+r[0].f.id+'/')}catch(e){}scrollTo({top:0})}
+function fact(f){return{f,hit:Object.keys(f.r).map(k=>[QS.slice(0,5).map(q=>q.o.find(o=>o[0]===k)).find(Boolean)[1],f.r[k]]),miss:[],ok:0,all:0}}
+function render(r,mine){const b=r[0],f=b.f,s=axes(mine?A:{place:Object.keys(f.r),kind:Object.keys(f.r)}),seed=mine?seedOf(A):11+F.indexOf(f);show('label');
+ paint($('art').getContext('2d'),0,0,960,960,s,seed,PAL[key(s)]);
+ $('label').innerHTML=`<p>${mine?'あなたが今年、行くべき芸術祭は':'今年のおすすめ'}</p><h1 tabindex="-1" id="rh" style="outline:0">${f.n.replace(/(芸術祭|ARTIST|国際陶磁器|現代日本|YCAM)(?=.)/,'$1<wbr>')}</h1><p class="big">${md(f)}　${f.p}</p>${f.c?`<p class="meta" style="margin-top:2px">${f.c}</p>`:''}<p class="lead">${f.d}</p>
+ <h2 style="margin-top:26px">${mine?`答えの${b.all}項目のうち、${b.ok}項目に合っています`:'こんな人に合います'}</h2><ul class="why">${b.hit.slice(0,mine?9:5).map(h=>`<li><b>${h[0]}</b>${h[1]}</li>`).join('')}</ul>${mine&&b.miss.length?`<p class="small">合わなかった希望：${b.miss.slice(0,4).join('、')}</p>`:''}
+ <div class="btns"><a class="go" style="margin:0" href="${BASE}?fest=${encodeURIComponent(f.mapn||f.n)}" target="_blank" rel="noopener">地図で場所を見る</a><a class="alt" href="${f.u}" target="_blank" rel="noopener">公式サイト</a></div>${mine?'':'<button class="go" id="me">自分に合う芸術祭を見つける</button>'}`;
+ if($('me'))$('me').onclick=begin;else $('rh').focus({preventScroll:true});
+ const nx=r.slice(1,3);$('nextbox').hidden=!nx.length;
+ $('fests').innerHTML=nx.map(x=>`<article class="fest"><p class="d">${md(x.f)}　${x.f.p}</p><h3>${x.f.n}</h3><p>${x.f.d}</p><p class="hint">合う点：${x.hit.slice(0,3).map(h=>h[0]).join('、')}</p><p>${links(x.f)}</p></article>`).join('');
+ const pts=[f,...nx.map(x=>x.f)],here=BASE+'?fest='+encodeURIComponent(f.mapn||f.n);$('shot').href=$('tomap').href=here;$('tomap').textContent=`「${f.n}」を地図で見る`;}
+function begin(){A={};cur=0;log('shindan_start',{});ask();scrollTo({top:0})}
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.href.startsWith(BASE)&&!a.href.includes('shindan'))log('shindan_to_map',{link:a.dataset.m||a.id||'fest'})});
+$('begin').onclick=begin;$('again').onclick=begin;dots();
+if(PRESET)render([fact(F.find(f=>f.id===PRESET))],false);
+window.__t={card,F,axes,key,rank};
+}
+</script></body></html>
