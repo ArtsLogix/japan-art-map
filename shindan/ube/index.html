@@ -224,7 +224,7 @@ function fit(g,t,w){while(g.measureText(t).width>w)t=t.slice(0,-2)+'…';return 
 // 共有画像。縦(1080x1350)と、リンクカード用の横(1200x630)
 function card(cv,f,likes,next,s,seed,wide){const g=cv.getContext('2d'),pal=PAL[key(s)];cv.width=wide?1200:1080;cv.height=wide?630:1350;const W=cv.width,H=cv.height;wall(g,W,H);g.textBaseline='alphabetic';
  if(wide){hang(g,60,60,440,510,s,seed,pal,22);plate(g,560,84,584,462);g.font='700 25px '+FONT;g.fillText('今年、行くべき芸術祭は',598,146);
-  const y=title(g,f.n,596,222,512,54);g.font='700 27px '+FONT;g.fillStyle='#b8442c';g.fillText(md(f)+'　'+f.p,598,y+54);g.fillStyle='#1d1a18';
+  const y=title(g,f.n,596,222,512,54);g.font='700 27px '+FONT;g.fillStyle='#b8442c';let q=27;while(g.measureText(md(f)+'　'+f.p).width>508&&q>16)g.font=`700 ${--q}px `+FONT;g.fillText(md(f)+'　'+f.p,598,y+54);g.fillStyle='#1d1a18';
   g.fillRect(598,452,508,2);g.font='700 22px '+FONT;g.fillText('芸術祭おすすめ診断 2027　JAPAN ART MAP',598,500);return}
  hang(g,120,88,840,560,s,seed,pal,30);plate(g,120,706,840,556);
  g.font='700 30px '+FONT;g.fillText('私が今年、行くべき芸術祭は',164,770);let y=title(g,f.n,161,858,756,76);

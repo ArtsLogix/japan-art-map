@@ -69,4 +69,16 @@
     <loc>https://artslogix.github.io/japan-art-map/en/quiz/</loc>
     <lastmod>2027-01-01</lastmod>
   </url>
+  <url>
+    <loc>https://artslogix.github.io/japan-art-map/ko/quiz/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://artslogix.github.io/japan-art-map/zh-cn/quiz/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://artslogix.github.io/japan-art-map/zh-tw/quiz/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
 </urlset>

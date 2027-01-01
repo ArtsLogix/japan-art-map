@@ -12,4 +12,4 @@
 - 元データと画面: `_build/shindan/`。直したら `python3 _build/shindan/build.py` で `shindan/` を作り直す。
 - リンクカード画像は `shindan/ogp/`。会期や名称を変えたら作り直しが必要。
 - 地図側の入口と `?fest=芸術祭名` は `_build/generate.py`（入口は日本語版だけ）。
-- 英語版（旅行者向け・9問）は `_build/shindan/en/`。`python3 _build/shindan/en/build_en.py` で `en/quiz/` を作る。画面の文は日本語版 `page.html` からの置き換えなので、`page.html` の文を変えたら `build_en.py` の対応表も直す。
+- 旅行者版（英・韓・簡・繁、9問）は `_build/shindan/visitor/`。`python3 _build/shindan/visitor/build.py` で `<言語>/quiz/` を作り、`node _build/shindan/visitor/sim.js` で欠けを確かめる。`page.html` の文を変えたら `ui.json` の "ja" も直す。

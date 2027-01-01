@@ -167,6 +167,9 @@ const QV=[
 ];
 const FROMV={tk:['Tokyo',35.68,139.76],ki:['Osaka',34.7,135.5],ng:['Nagoya',35.17,136.9],hi:['Hiroshima',34.39,132.46],fk:['Fukuoka',33.59,130.4],sp:['Sapporo',43.06,141.35]};
 // car: 0 = easy by train/bus, 1 = doable with planning, 2 = a car really helps.  g: 1 = on or near the usual first-trip route
+const M={first:['First trip to Japan','Easy to add to a classic first itinerary'],again:['Beyond Tokyo and Kyoto','A reason to see a part of Japan many visitors miss'],firstMiss:'Close to the classic first-trip route',againMiss:'Beyond the big cities',inCity:c=>`Right in the ${c} area`,dist:(c,r)=>`About ${r} km from ${c} in a straight line`,car0:'Easy to reach and explore without a car',car1:'Doable without a car if you plan ahead',year:'Open all year, so it fits any dates',dates:'Your dates',sep:', '};
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function md(f){if(!f.s)return'Open all year';const p=d=>{const[y,m,q]=d.split('-');return[+y,MO[m-1],+q]},a=p(f.s),b=p(f.e);return`${a[1]} ${a[2]} – ${a[1]===b[1]&&a[0]===b[0]?'':b[1]+' '}${b[2]}, ${b[0]}`}
 const EN={
 siaf:{n:'Sapporo International Art Festival (SIAF)',p:'Hokkaido',car:0,way:'Venues are spread across Sapporo, reached by subway and bus.',
  d:'Snowy Sapporo imagined as a planet of its own: 34 artists across 11 venues, in the middle of winter.',
@@ -239,15 +242,13 @@ function key(s){return s.map(v=>v>=0?'+':'-').join('')}
 function seedOf(a){let h=7;for(const c of JSON.stringify(a))h=(h*31+c.charCodeAt())>>>0;return h%99991}
 const LAB=(k,v)=>QV.find(q=>q.k===k).o.find(o=>o[0]===v)[1];
 const WV={kind:3.2,who:2.2,place:2.6,joy:2.2};
-const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-function md(f){if(!f.s)return'Open all year';const p=d=>{const[y,m,q]=d.split('-');return[+y,MO[m-1],+q]},a=p(f.s),b=p(f.e);return`${a[1]} ${a[2]} – ${a[1]===b[1]&&a[0]===b[0]?'':b[1]+' '}${b[2]}, ${b[0]}`}
 function rate(f,a){let v=f.s?.2:0;const hit=[],miss=[];let ok=0,all=0;
  for(const k in WV){const p=(a[k]||[]).filter(x=>x!=='any');if(!p.length)continue;all++;const m=p.filter(x=>f.r[x]);v+=WV[k]*(m.length/p.length);if(m.length)ok++;m.forEach(x=>hit.push([LAB(k,x),f.r[x],WV[k]]));p.forEach(x=>{if(!f.r[x])miss.push(LAB(k,x))})}
  const one=k=>a[k]&&a[k][0]!=='any'?a[k][0]:null;
- const been=one('been');if(been){all++;if((been==='first')===!!f.g){ok++;v+=1.8;hit.push(been==='first'?['First trip to Japan','Easy to add to a classic first itinerary',1.6]:['Beyond Tokyo and Kyoto','A reason to see a part of Japan many visitors miss',1.6])}else{v-=been==='first'?.6:1.2;miss.push(been==='first'?'Close to the classic first-trip route':'Beyond the big cities')}}
- const fr=one('from'),tr=one('trip');if(fr&&tr){all++;const B=FROMV[fr],d=km([B[1],B[2]],f.at),w={near:0,mid:1,far:2}[tr],g=Math.abs(band(d)-w),r=Math.max(10,Math.round(d/10)*10);if(!g){ok++;v+=3;hit.push([LAB('trip',tr),d<15?`Right in the ${B[0]} area`:`About ${r} km from ${B[0]} in a straight line`,1.5])}else{v-=g===1?1.2:5;miss.push(LAB('trip',tr))}}
- const car=one('car');if(car==='rail'){all++;if(f.car<2){ok++;v+=f.car?1.5:2.2;hit.push(['Trains and buses only',f.car?'Doable without a car if you plan ahead':'Easy to reach and explore without a car',1.55])}else{v-=3.5;miss.push('Trains and buses only')}}
- const ms=a.season||[];if(ms.length&&ms.length<4){all++;if(inSeason(f,ms,today())){ok++;v+=f.s?1.9:1.7;hit.push([ms.map(m=>LAB('season',m)).join(', '),f.s?md(f):'Open all year, so it fits any dates',1.4])}else{v-=5;miss.push('Your dates')}}
+ const been=one('been');if(been){all++;if((been==='first')===!!f.g){ok++;v+=1.8;hit.push(been==='first'?[...M.first,1.6]:[...M.again,1.6])}else{v-=been==='first'?.6:1.2;miss.push(been==='first'?M.firstMiss:M.againMiss)}}
+ const fr=one('from'),tr=one('trip');if(fr&&tr){all++;const B=FROMV[fr],d=km([B[1],B[2]],f.at),w={near:0,mid:1,far:2}[tr],g=Math.abs(band(d)-w),r=Math.max(10,Math.round(d/10)*10);if(!g){ok++;v+=3;hit.push([LAB('trip',tr),d<15?M.inCity(B[0]):M.dist(B[0],r),1.5])}else{v-=g===1?1.2:5;miss.push(LAB('trip',tr))}}
+ const car=one('car');if(car==='rail'){all++;if(f.car<2){ok++;v+=f.car?1.5:2.2;hit.push([LAB('car','rail'),f.car?M.car1:M.car0,1.55])}else{v-=3.5;miss.push(LAB('car','rail'))}}
+ const ms=a.season||[];if(ms.length&&ms.length<4){all++;if(inSeason(f,ms,today())){ok++;v+=f.s?1.9:1.7;hit.push([ms.map(m=>LAB('season',m)).join(M.sep),f.s?md(f):M.year,1.4])}else{v-=5;miss.push(M.dates)}}
  return{f,v,hit:hit.sort((p,q)=>q[2]-p[2]),miss,ok,all}}
 function rank(a){const t=today();return FV.filter(f=>!f.e||f.e>=t).map(f=>rate(f,a)).sort((x,y)=>y.v-x.v)}
 // 答え(3軸)と種から一枚を描く。外部の作品・画像は使わない
@@ -284,7 +285,7 @@ function paint(g,x,y,w,h,s,seed,pal){
  // 紙の粒
  g.globalAlpha=.05+.05*Math.max(0,s[2]);for(let i=0;i<1400;i++){g.fillStyle=r()<.5?'#000':'#fff';g.fillRect(r()*w,r()*h,u*.003,u*.003)}
  g.restore()}
-const FONT='"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif';
+const FONT='"Zen Kaku Gothic New",sans-serif';
 function wall(g,w,h){g.fillStyle='#dedbd6';g.fillRect(0,0,w,h);const q=g.createRadialGradient(w*.5,h*.2,0,w*.5,h*.3,Math.max(w,h)*.8);q.addColorStop(0,'rgba(255,255,255,.75)');q.addColorStop(1,'rgba(90,84,78,.28)');g.fillStyle=q;g.fillRect(0,0,w,h)}
 function hang(g,x,y,w,h,s,seed,pal,m){g.save();g.shadowColor='rgba(30,24,20,.42)';g.shadowBlur=m*1.6;g.shadowOffsetY=m*.9;g.fillStyle='#1d1a18';g.fillRect(x-m*.35,y-m*.35,w+m*.7,h+m*.7);g.restore();paint(g,x,y,w,h,s,seed,pal)}
 function plate(g,x,y,w,h){g.save();g.shadowColor='rgba(30,24,20,.25)';g.shadowBlur=18;g.shadowOffsetY=6;g.fillStyle='#fbfaf8';g.fillRect(x,y,w,h);g.restore();g.fillStyle='#1d1a18'}
@@ -299,7 +300,7 @@ function fit(g,t,w){while(g.measureText(t).width>w)t=t.slice(0,-2)+'…';return 
 // 共有画像。縦(1080x1350)と、リンクカード用の横(1200x630)
 function card(cv,f,likes,next,s,seed,wide){const g=cv.getContext('2d'),pal=PAL[key(s)];cv.width=wide?1200:1080;cv.height=wide?630:1350;const W=cv.width,H=cv.height;wall(g,W,H);g.textBaseline='alphabetic';
  if(wide){hang(g,60,60,440,510,s,seed,pal,22);plate(g,560,84,584,462);g.font='700 25px '+FONT;g.fillText('Your art festival in Japan',598,146);
-  const y=title(g,f.n,596,222,512,54);g.font='700 27px '+FONT;g.fillStyle='#b8442c';g.fillText(md(f)+' | '+f.p,598,y+54);g.fillStyle='#1d1a18';
+  const y=title(g,f.n,596,222,512,54);g.font='700 27px '+FONT;g.fillStyle='#b8442c';let q=27;while(g.measureText(md(f)+' | '+f.p).width>508&&q>16)g.font=`700 ${--q}px `+FONT;g.fillText(md(f)+' | '+f.p,598,y+54);g.fillStyle='#1d1a18';
   g.fillRect(598,452,508,2);g.font='700 22px '+FONT;g.fillText('Art Festival Finder 2027 | JAPAN ART MAP',598,500);return}
  hang(g,120,88,840,560,s,seed,pal,30);plate(g,120,706,840,556);
  g.font='700 30px '+FONT;g.fillText('私がYour art festival in Japan',164,770);let y=title(g,f.n,161,858,756,76);

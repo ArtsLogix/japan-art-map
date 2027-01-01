@@ -1,8 +1,0 @@
-const fs=require('fs');const h=fs.readFileSync('../../../en/quiz/index.html','utf8');const a=h.indexOf('// 設問。'),b=h.indexOf('// 答え(3軸)');
-eval(h.slice(a,b).replace(/^const /gm,'var '));
-const all=new Set(QV.flatMap(q=>q.o.map(o=>o[0])));FV.forEach(f=>{if(!f.way||!f.d)console.log('欠け',f.id);Object.keys(f.r).forEach(k=>{if(!all.has(k))console.log('BAD',f.id,k)})});
-const C={},R=Math.random;let N=60000,sum=0;
-for(let i=0;i<N;i++){const a={};for(const q of QV){let n=q.max==1?1:1+Math.floor(R()*Math.min(q.max,3));let p=q.o.map(o=>o[0]).sort(()=>R()-.5).slice(0,n);if(p.includes('any'))p=['any'];a[q.k]=p}const r=rank(a)[0];C[r.f.id]=(C[r.f.id]||0)+1;sum+=r.ok/r.all}
-console.log(FV.map(f=>f.id+' '+((C[f.id]||0)/N*100).toFixed(1)).join(', '),'平均一致',(sum/N).toFixed(2));
-const T=[['初来日・東京・日帰り・写真',{kind:['photo'],who:['any'],place:['town'],joy:['food'],been:['first'],from:['ki'],trip:['near'],car:['rail'],season:['4']}],['草間・2回目・里山・電車',{kind:['inst','sculp'],who:['jp'],place:['sato'],joy:['onsen','food'],been:['again'],from:['tk'],trip:['mid'],car:['rail'],season:['7']}],['草間・遠く・電車・冬',{kind:['sculp'],who:['jp'],place:['mus'],joy:['any'],been:['again'],from:['tk'],trip:['far'],car:['rail'],season:['1']}],['やきもの・名古屋・秋',{kind:['craft'],who:['hand'],place:['mus'],joy:['talk'],been:['again'],from:['ng'],trip:['near'],car:['rail'],season:['10']}],['森・車・西日本・秋',{kind:['inst'],who:['star'],place:['sato'],joy:['view','food'],been:['again'],from:['ki'],trip:['mid'],car:['drive'],season:['10']}]];
-for(const[n,a]of T)console.log(n,'→',rank(a).slice(0,3).map(x=>`${x.f.n}(${x.ok}/${x.all},car${x.f.car})`).join(' | '));

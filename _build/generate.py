@@ -153,7 +153,7 @@ UI = {
         "INFO_OPERATOR": "운영·편집",
         "INFO_CONTACT": "게재 내용의 수정, 이미지 이용에 관한 문의 등은 아래 링크를 통해 연락해 주세요.",
         "INFO_NOTE_LABEL": "게재 정보에 대하여",
-        "INFO_AI_NOTE": "게재 정보는 AI를 활용한 조사를 바탕으로 작성했습니다. 정확성을 위해 노력하지만 최신 정보는 반드시 각 공식 사이트에서 확인해 주세요.",
+        "INFO_AI_NOTE": "게재 정보는 AI를 활용한 조사를 바탕으로 작성했습니다. 정확성을 위해 노력하지만 최신 정보는 반드시 각 공식 사이트에서 확인해 주세요.</p><p class=\"site-info-copy\">이 사이트는 개선을 위해 Google 애널리틱스를 사용하며, 예술제 찾기의 답변도 개인을 식별하지 않는 형태로 집계합니다.",
     },
     "zh-cn": {
         "HDR_TITLE": "通过艺术节旅行日本",
@@ -187,7 +187,7 @@ UI = {
         "INFO_OPERATOR": "运营·编辑",
         "INFO_CONTACT": "关于内容修正、图片使用以及其他咨询，请通过以下链接与我们联系。",
         "INFO_NOTE_LABEL": "关于刊载信息",
-        "INFO_AI_NOTE": "本站信息在AI辅助调研的基础上整理。我们尽力保证准确性，但最新信息请务必以各活动官方网站为准。",
+        "INFO_AI_NOTE": "本站信息在AI辅助调研的基础上整理。我们尽力保证准确性，但最新信息请务必以各活动官方网站为准。</p><p class=\"site-info-copy\">本站使用 Google Analytics 改进网站，艺术节测试的回答也会以无法识别个人的方式统计。",
     },
 
     "zh-tw": {
@@ -222,7 +222,7 @@ UI = {
         "INFO_OPERATOR": "營運・編輯",
         "INFO_CONTACT": "若有內容修正、圖片使用或其他問題，請透過下方連結與我們聯絡。",
         "INFO_NOTE_LABEL": "關於刊載資訊",
-        "INFO_AI_NOTE": "本站資訊使用 AI 輔助調查整理。我們會盡力維持正確性，但最新資訊仍請務必以各活動官方網站為準。",
+        "INFO_AI_NOTE": "本站資訊使用 AI 輔助調查整理。我們會盡力維持正確性，但最新資訊仍請務必以各活動官方網站為準。</p><p class=\"site-info-copy\">本站使用 Google Analytics 改善網站，藝術祭測試的回答也會以無法識別個人的方式統計。",
     },
 
 }
@@ -301,6 +301,9 @@ def _shindan(url, title, sub):
 SHINDAN_LINK = {
     "ja": _shindan("shindan/", "今年、あなたが行くべき芸術祭は？", "8つの質問で、合う芸術祭をおすすめ"),
     "en": _shindan("en/quiz/", "Which festival is right for your trip?", "Find your match in 9 quick questions"),
+    "ko": _shindan("ko/quiz/", "내 일본 여행에 맞는 예술제는?", "9개의 질문으로 나에게 맞는 예술제 찾기"),
+    "zh-cn": _shindan("zh-cn/quiz/", "哪个艺术节最适合你的旅行？", "回答9个问题，找到适合你的艺术节"),
+    "zh-tw": _shindan("zh-tw/quiz/", "哪個藝術祭最適合你的旅行？", "回答9個問題，找到適合你的藝術祭"),
 }
 # 英語名が未登録だった芸術祭
 NAME_EN = {
@@ -389,7 +392,7 @@ for l in LANGS:
     <priority>{'1.0' if l == 'ja' else '0.8'}</priority>
   </url>""")
 
-SHINDAN_URL = f"  <url>\n    <loc>{BASE}shindan/</loc>\n    <lastmod>2027-01-01</lastmod>\n  </url>\n  <url>\n    <loc>{BASE}en/quiz/</loc>\n    <lastmod>2027-01-01</lastmod>\n  </url>\n"
+SHINDAN_URL = f"  <url>\n    <loc>{BASE}shindan/</loc>\n    <lastmod>2027-01-01</lastmod>\n  </url>\n  <url>\n    <loc>{BASE}en/quiz/</loc>\n    <lastmod>2027-01-01</lastmod>\n  </url>\n  <url>\n    <loc>{BASE}ko/quiz/</loc>\n    <lastmod>2027-01-01</lastmod>\n  </url>\n  <url>\n    <loc>{BASE}zh-cn/quiz/</loc>\n    <lastmod>2027-01-01</lastmod>\n  </url>\n  <url>\n    <loc>{BASE}zh-tw/quiz/</loc>\n    <lastmod>2027-01-01</lastmod>\n  </url>\n"
 sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
