@@ -5,7 +5,7 @@ Step 2: fill template.html per language and emit the deployable files.
 import io, os, re, sys, json
 
 BASE = "https://artslogix.github.io/japan-art-map/"
-OGP = BASE + "images/ogp-2027-{lang}.jpg"  # one per language
+OGP = BASE + "images/ogp-2027-siaf-{lang}.jpg"  # one per language
 OUTDIR = "dist"
 
 tpl = io.open("template.html", encoding="utf-8").read()
