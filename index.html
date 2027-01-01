@@ -5496,6 +5496,8 @@ function localizeCases(cases) {
     }
 
     if (tr.name) c.name = tr.name;
+    const fixEn = {"さいたま国際芸術祭": "Saitama Triennale", "北加賀屋クリエイティブ・ビレッジ": "Kitakagaya Creative Village", "神戸・新開地（アートひろば等）": "Shinkaichi Art Area, Kobe", "南島原市アートビレッジ・シラキノ": "Minamishimabara Art Village Shirakino", "武雄のあかりめぐり": "Takeo Akari Meguri (Night Lights)", "福島ビエンナーレ2026": "Fukushima Biennale 2026", "AWANO 夢咲くART FESTIVAL 2026": "AWANO Yumesaku ART FESTIVAL 2026", "熊川宿若狭芸術祭": "Kumagawa-juku Wakasa Art Festival", "瀬戸内産業芸術祭": "Setouchi Industrial Art Festival", "種子島宇宙芸術祭": "Tanegashima Space Art Festival", "いしかわ舞台芸術祭2026": "Ishikawa Performing Arts Festival 2026"}[c.nameJa];
+    if (fixEn) { c.nameEn = fixEn; if (LANG === 'en') c.name = fixEn; }
     if (tr.tagline) c.tagline = tr.tagline;
     if (tr.desc) c.desc = tr.desc;
     if (tr.dateText) c.dateText = tr.dateText;

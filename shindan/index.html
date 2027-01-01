@@ -6,7 +6,7 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PK81WLMXKD"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-PK81WLMXKD',{site_language:'ja',content_group:'shindan/ja'});</script>
 <meta name="robots" content="index,follow,max-image-preview:large">
-<link rel="canonical" href="https://artslogix.github.io/japan-art-map/shindan/">
+<link rel="canonical" href="https://artslogix.github.io/japan-art-map/shindan/"><link rel="alternate" hreflang="ja" href="https://artslogix.github.io/japan-art-map/shindan/"><link rel="alternate" hreflang="en" href="https://artslogix.github.io/japan-art-map/en/quiz/">
 <meta name="theme-color" content="#1d1a18">
 <meta property="og:site_name" content="JAPAN ART MAP"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://artslogix.github.io/japan-art-map/shindan/"><meta property="og:title" content="今年、あなたが行くべき芸術祭は？｜芸術祭おすすめ診断 2027"><meta property="og:description" content="好きなアート、旅の過ごし方、動ける時期など8つの質問から、2027年にあなたが行くべき芸術祭を、理由つきでおすすめする診断です。">
@@ -216,6 +216,7 @@ function plate(g,x,y,w,h){g.save();g.shadowColor='rgba(30,24,20,.25)';g.shadowBl
 // 名前を1行か2行に収める
 function title(g,t,x,y,w,max){let z=max;const set=()=>g.font=`900 ${z}px `+FONT;set();if(g.measureText(t).width<=w){g.fillText(t,x,y);return y}
  let sp=t.includes(' ')?t.indexOf(' ')+1:t.includes('（')?t.indexOf('（'):Math.ceil(t.length/2);
+ if(!/[ぁ-んァ-ヶ一-龠]/.test(t)&&t.includes(' ')){const m=t.length/2;sp=[...t].reduce((b,c,i)=>c===' '&&Math.abs(i-m)<Math.abs(b-m)?i+1:b,0)}
  if(t==='森の芸術祭 晴れの国・岡山2027')sp=6;if(t==='国際陶磁器フェスティバル美濃')sp=5;if(t==='SAGA ARTIST FAIR 2027')sp=12;
  const L=[t.slice(0,sp).trim(),t.slice(sp).trim()];while(Math.max(...L.map(l=>g.measureText(l).width))>w){z--;set()}
  g.fillText(L[0],x,y);g.fillText(L[1],x,y+z*1.25);return y+z*1.25}

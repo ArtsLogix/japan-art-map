@@ -216,6 +216,7 @@ function plate(g,x,y,w,h){g.save();g.shadowColor='rgba(30,24,20,.25)';g.shadowBl
 // 名前を1行か2行に収める
 function title(g,t,x,y,w,max){let z=max;const set=()=>g.font=`900 ${z}px `+FONT;set();if(g.measureText(t).width<=w){g.fillText(t,x,y);return y}
  let sp=t.includes(' ')?t.indexOf(' ')+1:t.includes('（')?t.indexOf('（'):Math.ceil(t.length/2);
+ if(!/[ぁ-んァ-ヶ一-龠]/.test(t)&&t.includes(' ')){const m=t.length/2;sp=[...t].reduce((b,c,i)=>c===' '&&Math.abs(i-m)<Math.abs(b-m)?i+1:b,0)}
  if(t==='森の芸術祭 晴れの国・岡山2027')sp=6;if(t==='国際陶磁器フェスティバル美濃')sp=5;if(t==='SAGA ARTIST FAIR 2027')sp=12;
  const L=[t.slice(0,sp).trim(),t.slice(sp).trim()];while(Math.max(...L.map(l=>g.measureText(l).width))>w){z--;set()}
  g.fillText(L[0],x,y);g.fillText(L[1],x,y+z*1.25);return y+z*1.25}

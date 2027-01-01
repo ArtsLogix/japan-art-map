@@ -119,7 +119,7 @@ UI = {
         "INFO_OPERATOR": "Operated &amp; edited by",
         "INFO_CONTACT": "For corrections, image usage enquiries or anything else, please get in touch through the links below.",
         "INFO_NOTE_LABEL": "About the listings",
-        "INFO_AI_NOTE": "Listings are created with the help of AI-assisted research. We aim for accuracy, but please confirm the latest information on each official website.",
+        "INFO_AI_NOTE": "Listings are created with the help of AI-assisted research. We aim for accuracy, but please confirm the latest information on each official website.</p><p class=\"site-info-copy\">This site uses Google Analytics to improve. Answers to the festival quiz are collected in a form that does not identify you.",
     },
     "ko": {
         "HDR_TITLE": "일본의 예술제를 여행하다",
@@ -293,10 +293,29 @@ def lang_links(current):
     return "\n".join(out)
 
 
-SHINDAN_LINK = """
-    <a class="shindan-link" href="/japan-art-map/shindan/">
-      <span><b>今年、あなたが行くべき芸術祭は？</b><small>8つの質問で、合う芸術祭をおすすめ</small></span><i aria-hidden="true">→</i>
+def _shindan(url, title, sub):
+    return f"""
+    <a class="shindan-link" href="/japan-art-map/{url}">
+      <span><b>{title}</b><small>{sub}</small></span><i aria-hidden="true">→</i>
     </a>"""
+SHINDAN_LINK = {
+    "ja": _shindan("shindan/", "今年、あなたが行くべき芸術祭は？", "8つの質問で、合う芸術祭をおすすめ"),
+    "en": _shindan("en/quiz/", "Which festival is right for your trip?", "Find your match in 9 quick questions"),
+}
+# 英語名が未登録だった芸術祭
+NAME_EN = {
+    "さいたま国際芸術祭": "Saitama Triennale",
+    "北加賀屋クリエイティブ・ビレッジ": "Kitakagaya Creative Village",
+    "神戸・新開地（アートひろば等）": "Shinkaichi Art Area, Kobe",
+    "南島原市アートビレッジ・シラキノ": "Minamishimabara Art Village Shirakino",
+    "武雄のあかりめぐり": "Takeo Akari Meguri (Night Lights)",
+    "福島ビエンナーレ2026": "Fukushima Biennale 2026",
+    "AWANO 夢咲くART FESTIVAL 2026": "AWANO Yumesaku ART FESTIVAL 2026",
+    "熊川宿若狭芸術祭": "Kumagawa-juku Wakasa Art Festival",
+    "瀬戸内産業芸術祭": "Setouchi Industrial Art Festival",
+    "種子島宇宙芸術祭": "Tanegashima Space Art Festival",
+    "いしかわ舞台芸術祭2026": "Ishikawa Performing Arts Festival 2026",
+}
 SHINDAN_CSS = """
     .shindan-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 12px 14px 14px; padding: 12px 14px; background: #b8442c; color: #fff; text-decoration: none; line-height: 1.5; }
     .shindan-link:hover { background: #97341f; }
@@ -330,10 +349,13 @@ for lang in LANGS:
     carto = "./carto-config.js" if lang == "ja" else "../carto-config.js"
     out = out.replace("</head>", f'  <script src="{carto}"></script>\n</head>', 1)
 
-    # 日本語版だけ: おすすめ診断への入口（診断は日本語のみ）
-    if lang == "ja":
-        out = out.replace('<aside class="sidebar">', '<aside class="sidebar">' + SHINDAN_LINK, 1)
+    # おすすめ診断への入口（診断がある言語だけ）
+    if lang in SHINDAN_LINK:
+        out = out.replace('<aside class="sidebar">', '<aside class="sidebar">' + SHINDAN_LINK[lang], 1)
         out = out.replace("</head>", "<style>" + SHINDAN_CSS + "</style>\n</head>", 1)
+    a = "    if (tr.name) c.name = tr.name;"
+    assert a in out
+    out = out.replace(a, a + "\n    const fixEn = " + json.dumps(NAME_EN, ensure_ascii=False) + "[c.nameJa];\n    if (fixEn) { c.nameEn = fixEn; if (LANG === 'en') c.name = fixEn; }", 1)
     # ?fest=芸術祭名 で、その芸術祭を開いた状態にする
     i = out.rindex("</body>")
     out = out[:i] + FEST_JS + out[i:]
@@ -367,7 +389,7 @@ for l in LANGS:
     <priority>{'1.0' if l == 'ja' else '0.8'}</priority>
   </url>""")
 
-SHINDAN_URL = f"  <url>\n    <loc>{BASE}shindan/</loc>\n    <lastmod>2027-01-01</lastmod>\n  </url>\n"
+SHINDAN_URL = f"  <url>\n    <loc>{BASE}shindan/</loc>\n    <lastmod>2027-01-01</lastmod>\n  </url>\n  <url>\n    <loc>{BASE}en/quiz/</loc>\n    <lastmod>2027-01-01</lastmod>\n  </url>\n"
 sitemap = f"""<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">

@@ -14,7 +14,7 @@ def make(path,title,desc,preset,ogp,index):
     url=BASE+'shindan/'+path
     head=GA+f'''
 <meta name="robots" content="{'index,follow,max-image-preview:large' if index else 'noindex,follow'}">
-{f'<link rel="canonical" href="{url}">' if index else ''}
+{f'<link rel="canonical" href="{url}"><link rel="alternate" hreflang="ja" href="{url}"><link rel="alternate" hreflang="en" href="{BASE}en/quiz/">' if index else ''}
 <meta name="theme-color" content="#1d1a18">
 <meta property="og:site_name" content="JAPAN ART MAP"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="{url}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
