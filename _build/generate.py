@@ -26,28 +26,28 @@ SWITCH_LABEL = {
 
 SEO = {
     "ja": {
-        "title": "JAPAN ART MAP｜2026年 全国の芸術祭・アートイベントを地図から探す",
-        "desc": "2026年に全国で開催される芸術祭・アートイベントを、開催時期・地域・旅のテーマから探せるマップ。開催中の芸術祭や、9月・10月に行けるアート旅を一覧で紹介します。",
+        "title": "JAPAN ART MAP｜2027年 全国の芸術祭・アートイベントを地図から探す",
+        "desc": "2027年に全国で開催される芸術祭・アートイベントを、開催時期・地域・旅のテーマから探せるマップ。開催中の芸術祭や、これから始まるアート旅を一覧で紹介します。",
         "alt": "日本の芸術祭を旅する",
     },
     "en": {
-        "title": "JAPAN ART MAP | Discover Art Festivals Across Japan in 2026",
-        "desc": "Discover art festivals and cultural events across Japan in 2026 by date, region, and travel theme. Find what is happening now and plan your next art trip.",
+        "title": "JAPAN ART MAP | Discover Art Festivals Across Japan in 2027",
+        "desc": "Discover art festivals and cultural events across Japan in 2027 by date, region, and travel theme. Find what is happening now and plan your next art trip.",
         "alt": "Travel Japan through art festivals",
     },
     "ko": {
-        "title": "JAPAN ART MAP | 2026 일본 전국 예술제·아트 이벤트 지도",
-        "desc": "2026년 일본 전국에서 열리는 예술제와 아트 이벤트를 개최 시기, 지역, 여행 테마로 찾아보는 지도입니다. 지금 열리는 행사부터 다음 아트 여행까지 한눈에 확인하세요.",
+        "title": "JAPAN ART MAP | 2027 일본 전국 예술제·아트 이벤트 지도",
+        "desc": "2027년 일본 전국에서 열리는 예술제와 아트 이벤트를 개최 시기, 지역, 여행 테마로 찾아보는 지도입니다. 지금 열리는 행사부터 다음 아트 여행까지 한눈에 확인하세요.",
         "alt": "일본의 예술제를 여행하다",
     },
     "zh-cn": {
-        "title": "JAPAN ART MAP｜2026日本全国艺术节与艺术活动地图",
-        "desc": "通过举办时间、地区和旅行主题，探索2026年日本全国的艺术节与艺术活动。查看正在举办的活动，发现下一次艺术旅行。",
+        "title": "JAPAN ART MAP｜2027日本全国艺术节与艺术活动地图",
+        "desc": "通过举办时间、地区和旅行主题，探索2027年日本全国的艺术节与艺术活动。查看正在举办的活动，发现下一次艺术旅行。",
         "alt": "通过艺术节旅行日本",
     },
     "zh-tw": {
-        "title": "JAPAN ART MAP｜2026 日本全國藝術祭與藝術活動地圖",
-        "desc": "依舉辦時間、地區與旅行主題，探索2026年日本全國的藝術祭與藝術活動。查看正在舉辦的活動，發現下一趟日本藝術旅行。",
+        "title": "JAPAN ART MAP｜2027 日本全國藝術祭與藝術活動地圖",
+        "desc": "依舉辦時間、地區與旅行主題，探索2027年日本全國的藝術祭與藝術活動。查看正在舉辦的活動，發現下一趟日本藝術旅行。",
         "alt": "透過藝術祭旅行日本",
     },
 }
@@ -68,14 +68,14 @@ UI = {
         "V_WEEKEND": "週末旅向き", "V_ONSEN": "温泉と組み合わせ",
         "V_NOTE": "アクセスの目安です。実際の交通手段・所要時間は最新情報をご確認ください。",
         "F_STYLE": "東京からの旅", "F_STYLE_EN": "From Tokyo",
-        "UPCOMING": "2026年これから", "YEARROUND": "通年", "FUTURE": "2027〜",
+        "UPCOMING": "2027年これから", "YEARROUND": "通年", "FUTURE": "2028〜",
         "TT_ISLAND": "島・海", "TT_ONSEN": "温泉", "TT_ARCH": "建築",
         "TT_PHOTO": "写真・映像", "TT_CRAFT": "工芸", "TT_NATURE": "自然・里山",
         "TT_CITY": "街歩き", "TT_FOOD": "食",
         "A_DAY": "東京から日帰り", "A_NIGHT": "東京から1泊", "A_LONG": "東京から2泊以上",
         "SEARCH_PH": "検索  ·  Search cases",
         "DP_TITLE": "旅先を探す", "DP_TITLE_EN": "Discover",
-        "INTRO_STRONG": "2026年の全国の芸術祭・アートイベントを地図から探す。",
+        "INTRO_STRONG": "2027年の全国の芸術祭・アートイベントを地図から探す。",
         "INTRO_BODY": "開催中の芸術祭やこれから始まるアートイベントに加え、旅先で見たい美術館の展覧会から、次のアート旅を見つけるためのマップです。",
         "SHOWING": "表示中",
         "LEGEND_HEAD": "WHEN ／ 開催時期",
@@ -102,14 +102,14 @@ UI = {
         "V_WEEKEND": "Weekend trip", "V_ONSEN": "Pair with onsen",
         "V_NOTE": "Travel-access hints are approximate. Please check current transport details before you go.",
         "F_STYLE": "From Tokyo", "F_STYLE_EN": "",
-        "UPCOMING": "Later in 2026", "YEARROUND": "Year-round", "FUTURE": "2027+",
+        "UPCOMING": "Later in 2027", "YEARROUND": "Year-round", "FUTURE": "2028+",
         "TT_ISLAND": "Islands &amp; sea", "TT_ONSEN": "Onsen", "TT_ARCH": "Architecture",
         "TT_PHOTO": "Photo &amp; film", "TT_CRAFT": "Craft", "TT_NATURE": "Nature &amp; rural",
         "TT_CITY": "City walks", "TT_FOOD": "Food",
         "A_DAY": "Day trip from Tokyo", "A_NIGHT": "1 night from Tokyo", "A_LONG": "2+ nights from Tokyo",
         "SEARCH_PH": "Search festivals",
         "DP_TITLE": "Discover", "DP_TITLE_EN": "",
-        "INTRO_STRONG": "Discover art festivals and cultural events across Japan in 2026.",
+        "INTRO_STRONG": "Discover art festivals and cultural events across Japan in 2027.",
         "INTRO_BODY": "Explore festivals and selected museum exhibitions, and find your next art trip by region, timing, and travel theme.",
         "SHOWING": "Showing",
         "LEGEND_HEAD": "WHEN",
@@ -136,14 +136,14 @@ UI = {
         "V_WEEKEND": "주말 여행", "V_ONSEN": "온천과 함께",
         "V_NOTE": "교통 접근성은 대략적인 참고입니다. 실제 이동 방법과 소요 시간은 최신 정보를 확인해 주세요.",
         "F_STYLE": "도쿄에서 출발", "F_STYLE_EN": "",
-        "UPCOMING": "2026년 예정", "YEARROUND": "연중", "FUTURE": "2027년 이후",
+        "UPCOMING": "2027년 예정", "YEARROUND": "연중", "FUTURE": "2028년 이후",
         "TT_ISLAND": "섬·바다", "TT_ONSEN": "온천", "TT_ARCH": "건축",
         "TT_PHOTO": "사진·영상", "TT_CRAFT": "공예", "TT_NATURE": "자연·마을",
         "TT_CITY": "동네 산책", "TT_FOOD": "음식",
         "A_DAY": "도쿄에서 당일치기", "A_NIGHT": "도쿄에서 1박", "A_LONG": "도쿄에서 2박 이상",
         "SEARCH_PH": "검색",
         "DP_TITLE": "여행지 찾기", "DP_TITLE_EN": "",
-        "INTRO_STRONG": "2026년 일본 전국의 예술제·아트 이벤트를 지도에서 찾아보세요.",
+        "INTRO_STRONG": "2027년 일본 전국의 예술제·아트 이벤트를 지도에서 찾아보세요.",
         "INTRO_BODY": "현재 개최 중인 예술제와 엄선한 미술관 전시를 지역, 시기, 여행 테마로 탐색하며 다음 아트 여행을 발견할 수 있습니다.",
         "SHOWING": "표시 중",
         "LEGEND_HEAD": "WHEN",
@@ -170,14 +170,14 @@ UI = {
         "V_WEEKEND": "适合周末旅行", "V_ONSEN": "可搭配温泉",
         "V_NOTE": "交通便利度仅供参考，实际交通方式和所需时间请确认最新信息。",
         "F_STYLE": "从东京出发", "F_STYLE_EN": "",
-        "UPCOMING": "2026年即将举办", "YEARROUND": "全年", "FUTURE": "2027年以后",
+        "UPCOMING": "2027年即将举办", "YEARROUND": "全年", "FUTURE": "2028年以后",
         "TT_ISLAND": "岛屿·海", "TT_ONSEN": "温泉", "TT_ARCH": "建筑",
         "TT_PHOTO": "摄影·影像", "TT_CRAFT": "工艺", "TT_NATURE": "自然·乡野",
         "TT_CITY": "城市漫步", "TT_FOOD": "美食",
         "A_DAY": "东京出发一日游", "A_NIGHT": "东京出发1晚", "A_LONG": "东京出发2晚以上",
         "SEARCH_PH": "搜索",
         "DP_TITLE": "寻找旅行目的地", "DP_TITLE_EN": "",
-        "INTRO_STRONG": "在地图上探索2026年日本全国的艺术节与艺术活动。",
+        "INTRO_STRONG": "在地图上探索2027年日本全国的艺术节与艺术活动。",
         "INTRO_BODY": "从正在举办的艺术节到精选的美术馆展览，可按地区、时间和旅行主题寻找下一次艺术之旅。",
         "SHOWING": "显示中",
         "LEGEND_HEAD": "WHEN",
@@ -205,14 +205,14 @@ UI = {
         "V_WEEKEND": "適合週末旅行", "V_ONSEN": "可搭配溫泉",
         "V_NOTE": "交通便利度僅供參考，實際交通方式與所需時間請確認最新資訊。",
         "F_STYLE": "從東京出發", "F_STYLE_EN": "",
-        "UPCOMING": "2026年即將舉辦", "YEARROUND": "全年", "FUTURE": "2027年以後",
+        "UPCOMING": "2027年即將舉辦", "YEARROUND": "全年", "FUTURE": "2028年以後",
         "TT_ISLAND": "島嶼・海", "TT_ONSEN": "溫泉", "TT_ARCH": "建築",
         "TT_PHOTO": "攝影・影像", "TT_CRAFT": "工藝", "TT_NATURE": "自然・鄉野",
         "TT_CITY": "城市散步", "TT_FOOD": "美食",
         "A_DAY": "東京出發一日遊", "A_NIGHT": "東京出發1晚", "A_LONG": "東京出發2晚以上",
         "SEARCH_PH": "搜尋",
         "DP_TITLE": "尋找旅行目的地", "DP_TITLE_EN": "",
-        "INTRO_STRONG": "在地圖上探索2026年日本全國的藝術祭與藝術活動。",
+        "INTRO_STRONG": "在地圖上探索2027年日本全國的藝術祭與藝術活動。",
         "INTRO_BODY": "從正在舉辦的藝術祭到精選的美術館展覽，可以依地區、時間與旅行主題尋找下一趟藝術旅行。",
         "SHOWING": "顯示中",
         "LEGEND_HEAD": "WHEN",
@@ -304,6 +304,9 @@ for lang in LANGS:
     for k, v in UI[lang].items():
         out = out.replace(f"__{k}__", v)
 
+    carto = "./carto-config.js" if lang == "ja" else "../carto-config.js"
+    out = out.replace("</head>", f'  <script src="{carto}"></script>\n</head>', 1)
+
     leftover = sorted(set(re.findall(r"__[A-Z0-9_]+__", out)))
     if leftover:
         print(f"ERROR [{lang}] unfilled placeholders: {leftover}")
@@ -328,6 +331,7 @@ for l in LANGS:
     <loc>{URLS[l]}</loc>
 {alts}
       <xhtml:link rel="alternate" hreflang="x-default" href="{BASE}" />
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>{'1.0' if l == 'ja' else '0.8'}</priority>
   </url>""")
