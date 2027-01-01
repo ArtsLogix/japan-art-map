@@ -5,7 +5,7 @@ Step 2: fill template.html per language and emit the deployable files.
 import io, os, re, sys, json
 
 BASE = "https://artslogix.github.io/japan-art-map/"
-OGP = BASE + "images/ogp-japan-art-map-v2.png"
+OGP = BASE + "images/ogp-2027-{lang}.jpg"  # one per language
 OUTDIR = "dist"
 
 tpl = io.open("template.html", encoding="utf-8").read()
@@ -234,6 +234,7 @@ HREFLANG = "\n".join(
 
 def head_seo(lang):
     s = SEO[lang]
+    ogp = OGP.replace("{lang}", lang)
     ld = {
         "@context": "https://schema.org",
         "@type": "WebSite",
@@ -264,7 +265,7 @@ def head_seo(lang):
   <meta property="og:url" content="{URLS[lang]}" />
   <meta property="og:title" content="{s['title']}" />
   <meta property="og:description" content="{s['desc']}" />
-  <meta property="og:image" content="{OGP}" />
+  <meta property="og:image" content="{ogp}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="JAPAN ART MAP｜{s['alt']}" />
@@ -272,7 +273,7 @@ def head_seo(lang):
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{s['title']}" />
   <meta name="twitter:description" content="{s['desc']}" />
-  <meta name="twitter:image" content="{OGP}" />
+  <meta name="twitter:image" content="{ogp}" />
 
   <script type="application/ld+json">
 {json.dumps(ld, ensure_ascii=False, indent=2)}

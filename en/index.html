@@ -33,7 +33,7 @@
   <meta property="og:url" content="https://artslogix.github.io/japan-art-map/en/" />
   <meta property="og:title" content="JAPAN ART MAP | Discover Art Festivals Across Japan in 2027" />
   <meta property="og:description" content="Discover art festivals and cultural events across Japan in 2027 by date, region, and travel theme. Find what is happening now and plan your next art trip." />
-  <meta property="og:image" content="https://artslogix.github.io/japan-art-map/images/ogp-japan-art-map-v2.png" />
+  <meta property="og:image" content="https://artslogix.github.io/japan-art-map/images/ogp-2027-en.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="JAPAN ART MAP｜Travel Japan through art festivals" />
@@ -41,7 +41,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="JAPAN ART MAP | Discover Art Festivals Across Japan in 2027" />
   <meta name="twitter:description" content="Discover art festivals and cultural events across Japan in 2027 by date, region, and travel theme. Find what is happening now and plan your next art trip." />
-  <meta name="twitter:image" content="https://artslogix.github.io/japan-art-map/images/ogp-japan-art-map-v2.png" />
+  <meta name="twitter:image" content="https://artslogix.github.io/japan-art-map/images/ogp-2027-en.jpg" />
 
   <script type="application/ld+json">
 {
@@ -5995,7 +5995,7 @@ function formatRawDateRange(c) {
 function getEventStatus(c) {
   const today = todayLocal();
   if (c.yearRound || c.nextYear === '通年') return { key:'yearround', label:T.yearround };
-  if (c.statusMode === 'program') return { key:'program', label:c.statusLabel || T.annualProgram };
+  if (c.statusMode === 'program') return { key:'program', label:(LANG === 'ja' && c.statusLabel) || T.annualProgram };
   if (c.startDate && c.endDate) {
     const s = toLocalDay(c.startDate), e = toLocalDay(c.endDate);
     if (today < s) {

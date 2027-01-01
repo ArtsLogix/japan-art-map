@@ -225,6 +225,8 @@ rep(`    "すみだ五彩の芸術祭",
 // The artist lists include past editions, so label them as such.
 const AL = h.match(/featuredArtists: ?"[^"]*"/g); console.log(AL);
 ["主な作家（過去の参加作家を含む）", "Artists (incl. past editions)", "주요 작가(지난 회 참여 작가 포함)", "主要艺术家（含往届）", "主要藝術家（含往屆）"].forEach((t, i) => { h = h.replace(AL[i], `featuredArtists: "${t}"`); });
+// Status labels were Japanese-only; use the translated one elsewhere.
+rep('label:c.statusLabel || T.annualProgram', `label:(LANG === 'ja' && c.statusLabel) || T.annualProgram`);
 // CARTO key (previously patched by hand in the deployed files)
 h = h.replace(/(light_(?:nolabels|only_labels)\/\{z\}\/\{x\}\/\{y\}\{r\}\.png)'/g, `$1?key=' + encodeURIComponent(window.CARTO_BASEMAPS_KEY || '')`);
 fs.writeFileSync('template.html', h);

@@ -5943,7 +5943,7 @@ function formatRawDateRange(c) {
 function getEventStatus(c) {
   const today = todayLocal();
   if (c.yearRound || c.nextYear === '通年') return { key:'yearround', label:T.yearround };
-  if (c.statusMode === 'program') return { key:'program', label:c.statusLabel || T.annualProgram };
+  if (c.statusMode === 'program') return { key:'program', label:(LANG === 'ja' && c.statusLabel) || T.annualProgram };
   if (c.startDate && c.endDate) {
     const s = toLocalDay(c.startDate), e = toLocalDay(c.endDate);
     if (today < s) {
